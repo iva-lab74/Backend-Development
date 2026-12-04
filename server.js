@@ -18,6 +18,9 @@ app.get('/', (req, res) => {
 
 
 const userRoutes = require('./routes/api/userRoutes');
+const projectRoutes = require('./routes/api/projectRoutes');
+app.use('/api/projects', projectRoutes);
+
 app.use('/api/users', userRoutes);
 
 //ports
