@@ -6,6 +6,18 @@ const protection = require('../../utils/auth');
 const Project = require('../../models/Proj');
 router.use(protection);
 
+//create post
+router.post('/', async (req, res) => {
+    try {
+        const project = await Project.create({
+            name: req.body.name, description: req.body.description, user: req.user._id
+        });
+        res.status(201).json(project);
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+});
+
 //export
 module.exports = router;
 
