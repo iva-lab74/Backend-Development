@@ -16,6 +16,10 @@ app.get('/', (req, res) => {
       res.send('TaskMaster API is running!');
 });
 
+
+const userRoutes = require('./routes/api/userRoutes');
+app.use('/api/users', userRoutes);
+
 //ports
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
