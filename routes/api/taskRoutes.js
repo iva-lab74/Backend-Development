@@ -25,5 +25,23 @@ router.post('/:projectId/tasks', async (req, res) => {
     }
 });
 
+//list
+router.get('/:projectId/tasks', async (req, res) => {
+    try {
+        const project = await Project.findById(req.params.projectId);
+        if (!project) {
+            return res.status(404).json({ message: 'Project not found' });
+        }
+        if (project.user.toString() !== req.user._id.toString()) {
+            return res.status(403).json({ message: 'Not authorized to view tasks for this project' });
+        }
+        const tasks = await Task.find({ project: project._id });
+        res.json(tasks);
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+});
+
+
 
 module.exports = router;
