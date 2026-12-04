@@ -19,7 +19,10 @@ app.get('/', (req, res) => {
 
 const userRoutes = require('./routes/api/userRoutes');
 const projectRoutes = require('./routes/api/projectRoutes');
+const taskRoutes = require('./routes/api/taskRoutes');
+
 app.use('/api/projects', projectRoutes);
+app.use('/api/projects', taskRoutes);
 
 app.use('/api/users', userRoutes);
 
